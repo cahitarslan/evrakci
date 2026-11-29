@@ -1,28 +1,64 @@
-<p align="center">
-  <img src="Marka/logo-yatay-acik.png" alt="Evrakçı" width="360">
-</p>
+**Türkçe** | [English](README.en.md)
 
 <p align="center">
-  <b>Arabuluculuk dosyasının bütün evrakı, tek formdan.</b><br>
-  Ücretsiz ve açık kaynak Windows uygulaması · Word (.docx) ve UYAP (.udf) çıktısı
+  <img src="docs/assets/banner.png" alt="Evrakçı: arabuluculuk dosyasının bütün evrakı, tek formdan. Ücretsiz ve açık kaynak Windows uygulaması; Word ve UYAP (.udf) çıktısı; müvekkil bilgileri bilgisayardan çıkmaz." width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/cahitarslan/evrakci/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/cahitarslan/evrakci?label=s%C3%BCr%C3%BCm&color=4B2E83"></a>
+  <a href="https://evrakci.cahitarslan.com"><img alt="Site: evrakci.cahitarslan.com" src="https://img.shields.io/badge/site-evrakci.cahitarslan.com-4B2E83"></a>
   <a href="LICENSE"><img alt="Lisans: AGPL-3.0" src="https://img.shields.io/badge/lisans-AGPL--3.0-4B2E83"></a>
   <img alt="Windows 10 ve 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-5E6270">
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-5E6270">
   <a href="https://github.com/cahitarslan/evrakci/actions/workflows/ci.yml"><img alt="Derleme ve testler" src="https://github.com/cahitarslan/evrakci/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/cahitarslan/evrakci/releases/latest/download/Evrakci-win-Setup.exe"><b>İndir (Windows)</b></a> ·
+  <a href="https://evrakci.cahitarslan.com"><b>Tanıtım sitesi</b></a> ·
+  <a href="#nasıl-çalışır">Nasıl çalışır</a> ·
+  <a href="#kullanım">Kullanım</a> ·
+  <a href="#geliştirme">Geliştirme</a>
+</p>
+
+# Evrakçı
+
 Evrakçı, arabulucuların her dosyada yeniden yazdığı belgeleri (arabulucu belirleme tutanağı, ilk toplantıya davet, bilgilendirme ve ilk oturum tutanağı, anlaşma belgesi, son tutanaklar) tek bir formdan doldurur. Tarafları, tutarları ve tarihleri bir kez yazarsınız; Evrakçı Türkçe ekleri değere göre düzeltir, tutarları yazıyla yazar, TCKN ve IBAN'ı denetler, belgeleri Word ve UYAP biçiminde kaydeder.
 
 Belgeler internetsiz üretilir. Müvekkil bilgileri bilgisayardan çıkmaz, telemetri yoktur. İnternete yalnızca, izin verilirse, yeni sürüm olup olmadığını sormak için çıkılır (bkz. [kod imzalama politikası ve gizlilik](https://evrakci.cahitarslan.com/kod-imzalama.html)).
 
+## Nasıl çalışır
+
 <p align="center">
-  <img src="site/public/gorsel/form-tutar.webp" alt="Form ekranı: tutar girilirken altında belgeye nasıl yazılacağı görünüyor" width="49%">
-  <img src="site/public/gorsel/onizleme-ekler.webp" alt="Önizleme: değerler sarı, Türkçe ekler mavi işaretli" width="49%">
+  <img src="docs/assets/demo.gif" alt="Evrakçı'da bir dosyanın beş adımı: türü seç, hazırlanacak tutanakları işaretle, formu doldur (tutar yazıyla görünür), önizle (değerler sarı, Türkçe ekler mavi), belgeleri Word ve UYAP olarak üret." width="800">
 </p>
+
+```mermaid
+flowchart LR
+    form[Tek form<br>taraflar, tutarlar, tarihler] --> check{Denetim<br>TCKN, IBAN, tarih,<br>taksit toplamı}
+    check -- tutmazsa --> form
+    check -- tamam --> fill[Şablon seti<br>Türkçe ek uyumu,<br>tutar yazıyla]
+    fill --> docx[Word .docx]
+    docx --> udf[UYAP .udf<br>DocxToUdf]
+    form -. kendiliğinden kayıt .-> enc[(Dosyalarım<br>DPAPI ile şifreli)]
+```
+
+Her şey bilgisayarda olur; ağ yalnızca, izin verilirse, yeni sürüm denetimi için kullanılır.
+
+<table>
+  <tr>
+    <td width="50%"><img src="site/public/gorsel/form-tutar.webp" alt="Form ekranı: tutar girilirken altında belgeye nasıl yazılacağı görünüyor"><br><sub>Tutar girilirken belgeye nasıl yazılacağı altında görünür.</sub></td>
+    <td width="50%"><img src="site/public/gorsel/onizleme-ekler.webp" alt="Önizleme: değerler sarı, Türkçe ekler mavi işaretli"><br><sub>Önizlemede değerler sarı, Türkçe ekler mavi.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="site/public/gorsel/dogrulama.webp" alt="Formda T.C. kimlik numarası ve IBAN alanlarının altında kırmızı kontrol hanesi uyarıları"><br><sub>Kontrol hanesi tutmayan TCKN ve IBAN anında işaretlenir.</sub></td>
+    <td><img src="site/public/gorsel/sablonlar.webp" alt="Şablonlar ekranı: arabuluculuk türlerine göre hazır setler"><br><sub>Hazır setler türe göre gruplanır; her belge düzenlenebilir.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="site/public/gorsel/dosyalarim.webp" alt="Dosyalarım ekranı: örnek arabuluculuk dosyaları, tür ve durumlarıyla"><br><sub>Her dosya ilk tarafın adıyla listelenir.</sub></td>
+    <td><img src="site/public/gorsel/koyu-onizleme.webp" alt="Koyu temada önizleme ekranı; belge sayfası beyaz kalıyor"><br><sub>Koyu tema; belge sayfaları her temada beyaz kalır.</sub></td>
+  </tr>
+</table>
 
 ## İndir
 
@@ -228,8 +264,4 @@ Evrakçı [GNU Affero Genel Kamu Lisansı v3.0](LICENSE) (AGPL-3.0) ile lisansla
 
 Evrakçı adı ve logosu bu projeyi tanıtmak içindir; çatallarınızda farklı bir ad ve logo kullanmanız rica olunur.
 
----
-
-### English
-
-Evrakçı is a free, open-source Windows app for Turkish mediators (arabulucular). You fill in one form and it produces every document of a mediation file (appointment record, invitation, first-session record, settlement agreement, final records) as Word (.docx) and UYAP (.udf) files. It fixes Turkish suffixes after names and numbers, writes amounts in words, validates national ID numbers and IBANs, and works offline: client data never leaves the computer. Built with .NET 10 and WPF, licensed under AGPL-3.0. The interface and documentation are in Turkish.
+Bu belgenin İngilizcesi: [README.en.md](README.en.md).
